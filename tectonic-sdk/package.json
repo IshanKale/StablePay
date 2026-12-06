@@ -8,9 +8,11 @@
   "exports": {
     ".": "./src/index.js"
   },
-  "files": ["src"],
+  "files": [
+    "src"
+  ],
   "scripts": {
-    "test": "node --test \"test/*.test.js\"",
+    "test": "node --test",
     "smoke": "node scripts/smoke-local.mjs"
   },
   "peerDependencies": {
@@ -19,6 +21,12 @@
   "devDependencies": {
     "viem": "^2.21.0"
   },
-  "keywords": ["tectonic", "stablecoin", "stablepay", "ethereum", "defi"],
+  "keywords": [
+    "tectonic",
+    "stablecoin",
+    "stablepay",
+    "ethereum",
+    "defi"
+  ],
   "license": "MIT"
 }
