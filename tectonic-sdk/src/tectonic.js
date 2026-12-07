@@ -240,8 +240,8 @@ export class TectonicClient {
    */
   async quotePayment(amountBC) {
     this._requireInit();
+    const value = toBaseUnits(amountBC, 18);
     const price = await this.scPriceMint();
-    const value = typeof amountBC === "bigint" ? amountBC : toBaseUnits(amountBC, 18);
     const amountSC = stablecoinsForPayment(value, price, this.fees);
     return {
       amountBC: value,

@@ -128,6 +128,13 @@ test("quotes reject fractional numbers but accept the same amount as a string", 
   assert.equal(fromInteger.amountSC, 100n * D);
 });
 
+test("quotePayment rejects negative wei and accepts zero wei", async () => {
+  const { client } = makeClient();
+  await client.init();
+  await assert.rejects(() => client.quotePayment(-1n), /negative/);
+  assert.equal((await client.quotePayment(0n)).amountSC, 0n);
+});
+
 test("quoteMint and quotePayment are mutually consistent", async () => {
   const { client } = makeClient();
   await client.init();
